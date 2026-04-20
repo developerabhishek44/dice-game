@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Multiplayer Dice Game</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: #111;
+      color: white;
+    }
+
+    .container {
+      margin-top: 50px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin-top: 20px;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    .dice {
+      font-size: 80px;
+      margin: 20px;
+    }
+
+    .active {
+      color: yellow;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🎲 Multiplayer Dice Game</h1>
+
+  <h2 id="turn">Player 1 Turn</h2>
+
+  <div>
+    <h3 id="p1">Player 1 Score: 0</h3>
+    <h3 id="p2">Player 2 Score: 0</h3>
+  </div>
+
+  <div class="dice" id="dice">🎲</div>
+
+  <button onclick="rollDice()">Roll Dice</button>
+  <button onclick="resetGame()">Reset</button>
+
+  <h2 id="result"></h2>
+</div>
+
+<script>
+let currentPlayer = 1;
+let score1 = 0;
+let score2 = 0;
+let maxScore = 20;
+
+function rollDice() {
+  let roll = Math.floor(Math.random() * 6) + 1;
+  document.getElementById("dice").innerText = roll;
+
+  if (currentPlayer === 1) {
+    score1 += roll;
+    document.getElementById("p1").innerText = "Player 1 Score: " + score1;
+
+    if (score1 >= maxScore) {
+      document.getElementById("result").innerText = "🏆 Player 1 Wins!";
+      return;
+    }
+
+    currentPlayer = 2;
+    document.getElementById("turn").innerText = "Player 2 Turn";
+
+  } else {
+    score2 += roll;
+    document.getElementById("p2").innerText = "Player 2 Score: " + score2;
+
+    if (score2 >= maxScore) {
+      document.getElementById("result").innerText = "🏆 Player 2 Wins!";
+      return;
+    }
+
+    currentPlayer = 1;
+    document.getElementById("turn").innerText = "Player 1 Turn";
+  }
+}
+
+function resetGame() {
+  score1 = 0;
+  score2 = 0;
+  currentPlayer = 1;
+
+  document.getElementById("p1").innerText = "Player 1 Score: 0";
+  document.getElementById("p2").innerText = "Player 2 Score: 0";
+  document.getElementById("turn").innerText = "Player 1 Turn";
+  document.getElementById("result").innerText = "";
+  document.getElementById("dice").innerText = "🎲";
+}
+</script>
+
+</body>
+</html>
